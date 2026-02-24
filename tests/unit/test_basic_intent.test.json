@@ -1,0 +1,67 @@
+{
+  "eval_set_id": "test_basic_intent",
+  "name": "Basic Intent Tests",
+  "description": "Tests that the agent correctly identifies user intent and calls the right tool",
+  "eval_cases": [
+    {
+      "eval_id": "weather_singapore",
+      "conversation": [
+        {
+          "invocation_id": "inv-weather-sg-001",
+          "user_content": {
+            "parts": [{ "text": "What is the weather like in Singapore?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "The weather in Singapore is humid and sunny with a temperature of 31°C and humidity at 85%." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_weather",
+                "args": { "city": "Singapore" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "weather_london",
+      "conversation": [
+        {
+          "invocation_id": "inv-weather-lon-001",
+          "user_content": {
+            "parts": [{ "text": "How is the weather in London today?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "London is currently cloudy with rain, temperature is 12°C and humidity is 78%." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_weather",
+                "args": { "city": "London" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    }
+  ]
+}

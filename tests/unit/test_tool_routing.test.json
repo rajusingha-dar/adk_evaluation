@@ -1,0 +1,97 @@
+{
+  "eval_set_id": "test_tool_routing",
+  "name": "Tool Routing Tests",
+  "description": "Tests that the agent routes to the correct tool based on user intent",
+  "eval_cases": [
+    {
+      "eval_id": "calculate_addition",
+      "conversation": [
+        {
+          "invocation_id": "inv-calc-add-001",
+          "user_content": {
+            "parts": [{ "text": "What is 42 plus 58?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "42 plus 58 equals 100." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "calculate",
+                "args": { "operation": "add", "a": 42.0, "b": 58.0 }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "calculate_multiplication",
+      "conversation": [
+        {
+          "invocation_id": "inv-calc-mul-001",
+          "user_content": {
+            "parts": [{ "text": "Multiply 15 by 8 for me." }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "15 multiplied by 8 equals 120." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "calculate",
+                "args": { "operation": "multiply", "a": 15.0, "b": 8.0 }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "product_lookup",
+      "conversation": [
+        {
+          "invocation_id": "inv-prod-001",
+          "user_content": {
+            "parts": [{ "text": "Can you look up product PROD002 for me?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "Product PROD002 is the Wireless Mouse, priced at $29.99 with 150 units in stock." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_product_info",
+                "args": { "product_id": "PROD002" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    }
+  ]
+}

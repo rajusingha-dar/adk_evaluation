@@ -1,0 +1,180 @@
+{
+  "eval_set_id": "full_workflow_eval_set",
+  "name": "Full Workflow Integration Tests",
+  "description": "Integration tests covering multi-tool workflows and realistic user conversation patterns",
+  "eval_cases": [
+    {
+      "eval_id": "session_01_weather_workflow",
+      "conversation": [
+        {
+          "invocation_id": "inv-s01-t1",
+          "user_content": {
+            "parts": [{ "text": "I am planning a trip. What is the weather like in Tokyo?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "Tokyo has clear skies with a temperature of 22°C and humidity at 55%. Great weather for a trip!" }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_weather",
+                "args": { "city": "Tokyo" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-s01-t2",
+          "user_content": {
+            "parts": [{ "text": "Also check the weather in New York." }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "New York currently has partly cloudy skies with a temperature of 18°C and humidity at 60%." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_weather",
+                "args": { "city": "New York" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-s01-t3",
+          "user_content": {
+            "parts": [{ "text": "What is the temperature difference between the two cities?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "The temperature difference between Tokyo (22°C) and New York (18°C) is 4 degrees Celsius." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "calculate",
+                "args": { "operation": "subtract", "a": 22.0, "b": 18.0 }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "integration_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "session_02_product_and_calculation",
+      "conversation": [
+        {
+          "invocation_id": "inv-s02-t1",
+          "user_content": {
+            "parts": [{ "text": "I want to buy 3 units of PROD001. What is the total cost?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "The Laptop Pro (PROD001) costs $1299.99 each. For 3 units, the total cost is $3899.97." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_product_info",
+                "args": { "product_id": "PROD001" }
+              },
+              {
+                "name": "calculate",
+                "args": { "operation": "multiply", "a": 1299.99, "b": 3.0 }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-s02-t2",
+          "user_content": {
+            "parts": [{ "text": "Is there enough stock for 3 units?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "Yes, there are 15 units of the Laptop Pro in stock, so 3 units are available." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "integration_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "session_03_comparison_workflow",
+      "conversation": [
+        {
+          "invocation_id": "inv-s03-t1",
+          "user_content": {
+            "parts": [{ "text": "Get me the details for products PROD002 and PROD003." }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "PROD002 is the Wireless Mouse priced at $29.99 with 150 in stock. PROD003 is the USB-C Hub priced at $49.99 with 75 in stock." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_product_info",
+                "args": { "product_id": "PROD002" }
+              },
+              {
+                "name": "get_product_info",
+                "args": { "product_id": "PROD003" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-s03-t2",
+          "user_content": {
+            "parts": [{ "text": "How much more expensive is PROD003 compared to PROD002?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "PROD003 (USB-C Hub at $49.99) is $20.00 more expensive than PROD002 (Wireless Mouse at $29.99)." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "calculate",
+                "args": { "operation": "subtract", "a": 49.99, "b": 29.99 }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "integration_user",
+        "state": {}
+      }
+    }
+  ]
+}

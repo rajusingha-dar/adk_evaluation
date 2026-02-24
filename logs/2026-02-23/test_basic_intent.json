@@ -1,0 +1,11 @@
+{
+  "test_name": "test_basic_intent",
+  "test_type": "unit",
+  "status": "PASSED",
+  "start_time": "2026-02-23T14:31:23.276403+00:00",
+  "end_time": "2026-02-23T14:31:49.748456+00:00",
+  "elapsed_seconds": 26.47,
+  "error_message": null,
+  "error_traceback": null,
+  "adk_output": ""
+}

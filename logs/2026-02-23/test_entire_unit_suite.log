@@ -1,0 +1,32 @@
+======================================================================
+  ADK EVALUATION LOG
+======================================================================
+  Test Name  : test_entire_unit_suite
+  Test Type  : UNIT
+  Status     : ❌ FAILED
+  Started    : 2026-02-23T14:32:03.839356+00:00
+  Finished   : 2026-02-23T14:32:08.359826+00:00
+  Duration   : 4.52s
+======================================================================
+
+─── ADK Evaluation Output ───────────────────────────────────────────
+
+Summary: `EvalStatus.FAILED` for Metric: `response_match_score`. Expected threshold: `0.5`, actual value: `0.380952380952381`.
++----+-------------------+----------+-------------+-----------------------+-------------------------+---------------------------+-------------------------+---------------------------+
+|    | eval_status       |    score |   threshold | prompt                | expected_response       | actual_response           | expected_tool_calls     | actual_tool_calls         |
++====+===================+==========+=============+=======================+=========================+===========================+=========================+===========================+
+|  0 | EvalStatus.FAILED | 0.380952 |         0.5 | Tell me about product | Product PROD999 was not | Product PROD999 is not    | id=None                 | id='call_oQM7ppWxswZNzOWA |
+|    |                   |          |             | PROD999.              | found in our system.    | found. Please check the   | args={'product_id':     | 10SAiBKO'                 |
+|    |                   |          |             |                       |                         | product ID and try again. | 'PROD999'}              | args={'product_id':       |
+|    |                   |          |             |                       |                         |                           | name='get_product_info' | 'PROD999'}                |
+|    |                   |          |             |                       |                         |                           | partial_args=None       | name='get_product_info'   |
+|    |                   |          |             |                       |                         |                           | will_continue=None      | partial_args=None         |
+|    |                   |          |             |                       |                         |                           |                         | will_continue=None        |
++----+-------------------+----------+-------------+-----------------------+-------------------------+---------------------------+-------------------------+---------------------------+
+
+─── Failure Details ─────────────────────────────────────────────────
+
+  Message: Following are all the test failures.
+response_match_score for None Failed. Expected 0.5, but got 0.380952380952381.
+
+======================================================================

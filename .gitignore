@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables (CRITICAL!)
+.env
+.env.example
+.env.local
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+# logs/
+# *.log
+
+# Database (if you have SQLite or local DB)
+database/
+*.db
+*.sqlite3
+*.sql
+
+# ADK/Agent specific
+.adk/
+memory/
+agent_memories/
+
+# Docker
+.docker/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# UV lock file (optional - some keep it, some don't)
+# uv.lock

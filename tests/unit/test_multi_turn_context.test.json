@@ -1,0 +1,57 @@
+{
+  "eval_set_id": "test_multi_turn_context",
+  "name": "Multi-Turn Context Tests",
+  "description": "Tests that the agent handles multi-turn conversations correctly, maintaining context across turns",
+  "eval_cases": [
+    {
+      "eval_id": "weather_then_calculation",
+      "conversation": [
+        {
+          "invocation_id": "inv-multi-001-turn1",
+          "user_content": {
+            "parts": [{ "text": "What is the weather in Singapore?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "The weather in Singapore is humid and sunny with a temperature of 31°C." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_weather",
+                "args": { "city": "Singapore" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-multi-001-turn2",
+          "user_content": {
+            "parts": [{ "text": "Now calculate 31 multiplied by 2 for me." }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "31 multiplied by 2 equals 62." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "calculate",
+                "args": { "operation": "multiply", "a": 31.0, "b": 2.0 }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    }
+  ]
+}

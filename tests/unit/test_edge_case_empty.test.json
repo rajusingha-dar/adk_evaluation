@@ -1,0 +1,67 @@
+{
+  "eval_set_id": "test_edge_case_empty",
+  "name": "Edge Case Tests",
+  "description": "Tests how the agent handles edge cases like unknown cities or missing products",
+  "eval_cases": [
+    {
+      "eval_id": "weather_unknown_city",
+      "conversation": [
+        {
+          "invocation_id": "inv-edge-city-001",
+          "user_content": {
+            "parts": [{ "text": "What is the weather in Chennai?" }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "I'm sorry, weather data is not available for Chennai at this time." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_weather",
+                "args": { "city": "Chennai" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "product_not_found",
+      "conversation": [
+        {
+          "invocation_id": "inv-edge-prod-001",
+          "user_content": {
+            "parts": [{ "text": "Tell me about product PROD999." }],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [{ "text": "Product PROD999 was not found in our system." }],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_product_info",
+                "args": { "product_id": "PROD999" }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "my_agent",
+        "user_id": "test_user",
+        "state": {}
+      }
+    }
+  ]
+}
